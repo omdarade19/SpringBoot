@@ -5,11 +5,24 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @SpringBootApplication
 public class Class1Application implements CommandLineRunner {
 
+
+
+//	final Notificationservices notificationservicesobj;
+//
+//	public Class1Application(Notificationservices notificationservicesobj){
+//		this.notificationservicesobj = notificationservicesobj;
+//	}
+
 	@Autowired
-	Paymentservices paymentservicesobj;
+	Map<String, Notificationservices> NotificationservicesMap = new HashMap<>();
+
+
 
 	public static void main(String[] args) {
 		SpringApplication.run(Class1Application.class, args);
@@ -20,10 +33,11 @@ public class Class1Application implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 
-//		System.out.println(paymentservicesobj.hashCode());
-//		System.out.println(paymentservicesobj.hashCode());
+//        notificationservicesobj.send("hello");
 
-    paymentservicesobj.pay();
-		paymentservicesobj.pay();
+		for(var notificationservices : NotificationservicesMap.entrySet()){
+			System.out.println(notificationservices.getKey());
+			notificationservices.getValue().send("hello");
+		}
 	}
 }
